@@ -1,0 +1,27 @@
+FEATURE 4 — SSL / TLS ENCRYPTION
+===================================
+Captured from a live ./client 127.0.0.1 run.
+
+Client terminal:
+-----------------------------------------------------------
+$ ./client 127.0.0.1
+[i] Connected via IPv4
+[tls] Handshake OK, using TLSv1.3, cipher TLS_AES_256_GCM_SHA384 (server cert verify=OK)
+
+Server log:
+-----------------------------------------------------------
+[+] Connection from 127.0.0.1:40406
+[tls] Handshake OK with 127.0.0.1 using TLSv1.3
+
+What this shows:
+-----------------------------------------------------------
+The negotiated protocol is TLS 1.3 with the TLS_AES_256_GCM_SHA384
+AEAD cipher suite. Minimum protocol version is enforced at TLS 1.2
+(SSL_CTX_set_min_proto_version) so no client can downgrade below that.
+The server certificate/key pair is loaded and cross-checked
+(SSL_CTX_check_private_key) before the server will even start listening.
+
+All application data (the echoed messages) travels inside this TLS
+tunnel -- see the wire-level proof of encryption instructions in
+EVIDENCE_README.md (tcpdump on port 4433 shows TLS record headers but
+never the plaintext message).

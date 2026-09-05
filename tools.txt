@@ -1,0 +1,17 @@
+openssl genrsa -out rogue.key 2048
+
+openssl req -new -x509 \
+  -key rogue.key \
+  -out rogue.crt \
+  -days 365 \
+  -subj "/C=IN/ST=Telangana/L=Sangareddi/O=RogueClient/CN=rogue-client"
+
+lsof -nP -iUDP:5000
+
+Feature	                         Where to capture	    Wireshark filter
+TLS / TCP	                          lo0	                tcp.port == 4433
+Chat broadcast	                    lo0	                tcp.port == 4433
+UDP multicast	                      lo0	                udp.port == 5000
+DNS hostname resolution	Usually     en0	                        dns
+
+dns.qry.name == ""

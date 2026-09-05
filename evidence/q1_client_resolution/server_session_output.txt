@@ -1,0 +1,10 @@
+kalki_suvarn@kalkis-MacBook-Air echo_project % ./server               
+[i] Mutual TLS enabled: clients must present a certificate signed by ca.crt
+[i] Multicast relay ready -> group 239.255.0.1:5000 (TTL=8)
+[i] Dual-stack (IPv4+IPv6) TCP/TLS listener on port 4433
+[+] Connection from ::1:61885
+[tls] Handshake OK with ::1 using TLSv1.3
+[mtls] Client cert subject: /C=IN/ST=Telangana/L=Sangareddi/O=EchoServerDemo/CN=echo-client (verify=OK)
+[recv][2026-08-31 19:58:02] from ::1: hello , this is a connection from the DNS resolution
+[mcast] relayed: [2026-08-31 19:58:02] ::1 says: hello , this is a connection from the DNS resolution
+[-] Connection closed: ::1

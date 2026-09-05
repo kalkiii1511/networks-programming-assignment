@@ -1,0 +1,21 @@
+FEATURE 1 — TIMESTAMPING
+=========================
+Captured from a live run of ./server + ./client 127.0.0.1
+
+Client A terminal (its own echo replies are timestamped):
+-----------------------------------------------------------
+[2026-08-31 10:19:45] echo: First timestamped message
+[2026-08-31 10:19:45] echo: Second message via TLS
+
+Client B terminal (multicast relay lines are timestamped too):
+-----------------------------------------------------------
+[mcast 10:19:45] [2026-08-31 10:19:45] 127.0.0.1 says: First timestamped message
+[mcast 10:19:45] [2026-08-31 10:19:45] 127.0.0.1 says: Second message via TLS
+
+Server log (received-message line is timestamped):
+-----------------------------------------------------------
+[recv][2026-08-31 10:19:45] from 127.0.0.1: First timestamped message
+[recv][2026-08-31 10:19:45] from 127.0.0.1: Second message via TLS
+
+Format: YYYY-MM-DD HH:MM:SS (localtime_r), applied to every echo reply,
+every multicast relay, and every chat broadcast line.

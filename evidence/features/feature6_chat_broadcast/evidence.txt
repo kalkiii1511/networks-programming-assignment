@@ -1,0 +1,32 @@
+FEATURE 6 — MULTI-CLIENT CHAT BROADCAST
+==========================================
+Captured from the same two-client run as Feature 3 (Client A sends,
+Client B is idle).
+
+Client B terminal (idle -- never typed a message):
+-----------------------------------------------------------
+*** 127.0.0.1 joined the chat ***
+[chat 2026-08-31 10:19:45] 127.0.0.1: First timestamped message
+[chat 2026-08-31 10:19:45] 127.0.0.1: Second message via TLS
+*** 127.0.0.1 left the chat ***
+
+Server log (connection lifecycle for both clients):
+-----------------------------------------------------------
+[+] Connection from 127.0.0.1:40406      <- Client A joins (registered)
+[+] Connection from 127.0.0.1:40416      <- Client B joins (registered)
+[recv][2026-08-31 10:19:45] from 127.0.0.1: First timestamped message
+[recv][2026-08-31 10:19:45] from 127.0.0.1: Second message via TLS
+[-] Connection closed: 127.0.0.1
+[-] Connection closed: 127.0.0.1
+
+What this shows:
+-----------------------------------------------------------
+Client B received Client A's messages over its OWN TLS session (the
+[chat ...] lines), NOT via the multicast UDP channel -- this is a
+separate, TCP/TLS-based fan-out mechanism (chat_broadcast() in
+server.c), using a thread-safe registry of connected clients. Join and
+leave events are announced to every other connected client too.
+
+This is distinct from Feature 3 (multicast): chat broadcast requires a
+live, mutually-authenticated TCP/TLS connection and is reliable/ordered;
+multicast is UDP, unauthenticated, and best-effort.

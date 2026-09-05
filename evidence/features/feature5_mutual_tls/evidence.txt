@@ -1,0 +1,36 @@
+FEATURE 5 — MUTUAL TLS (mTLS)
+================================
+Two captures: (a) a legitimate client succeeding, (b) a rogue client
+(certificate NOT signed by our CA) being rejected.
+
+(a) Legitimate client (client.crt / client.key, signed by our CA):
+-----------------------------------------------------------
+Client:
+[tls] Handshake OK, using TLSv1.3, cipher TLS_AES_256_GCM_SHA384 (server cert verify=OK)
+
+Server:
+[+] Connection from 127.0.0.1:40406
+[tls] Handshake OK with 127.0.0.1 using TLSv1.3
+[mtls] Client cert subject: /C=IN/ST=Telangana/L=Sangareddi/O=EchoServerDemo/CN=echo-client (verify=OK)
+
+(b) Rogue client (self-signed cert NOT signed by our CA):
+-----------------------------------------------------------
+Command used:
+$ ./client 127.0.0.1 4433 rogue.crt rogue.key ca.crt
+
+Client output:
+[i] Connected via IPv4
+[!] Server closed connection.
+
+Server log:
+[+] Connection from 127.0.0.1:60864
+[!] TLS handshake failed with 127.0.0.1
+error:0A000086:SSL routines:tls_process_client_certificate:certificate verify failed
+
+What this shows:
+-----------------------------------------------------------
+The server requires AND verifies a client certificate
+(SSL_VERIFY_PEER | SSL_VERIFY_FAIL_IF_NO_PEER_CERT). A certificate not
+signed by the trusted local CA (ca.crt) is rejected at the TLS layer
+before any application data is exchanged. The client performs the same
+check in the other direction against the server's certificate.

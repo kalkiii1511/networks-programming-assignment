@@ -1,0 +1,12 @@
+kalki_suvarn@kalkis-MacBook-Air ECHO_PROJECT % ./client localhost
+[i] Connected via IPv6
+[tls] Handshake OK, using TLSv1.3, cipher TLS_AES_256_GCM_SHA384 (server cert verify=OK)
+Type messages and press Enter (Ctrl+D to quit).
+> [mcast] Joined group 239.255.0.1:5000 - listening for broadcasts...
+hello , this is a connection from the DNS resolution
+
+[2026-08-31 19:58:02] echo: hello , this is a connection from the DNS resolution
+> 
+[mcast 19:58:02] [2026-08-31 19:58:02] ::1 says: hello , this is a connection from the DNS resolution
+> zsh: segmentation fault  ./client localhost
+kalki_suvarn@kalkis-MacBook-Air ECHO_PROJECT % 

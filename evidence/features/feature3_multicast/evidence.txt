@@ -1,0 +1,24 @@
+FEATURE 3 — IPv4 MULTICAST RELAY
+===================================
+Captured from a live two-client run: Client A sends messages, Client B
+is idle (never sends anything) but is joined to the multicast group.
+
+Client B terminal (idle -- never typed a message):
+-----------------------------------------------------------
+[mcast] Joined group 239.255.0.1:5000 - listening for broadcasts...
+[mcast 10:19:45] [2026-08-31 10:19:45] 127.0.0.1 says: First timestamped message
+[mcast 10:19:45] [2026-08-31 10:19:45] 127.0.0.1 says: Second message via TLS
+
+Server log (relay confirmation):
+-----------------------------------------------------------
+[recv][2026-08-31 10:19:45] from 127.0.0.1: First timestamped message
+[mcast] relayed: [2026-08-31 10:19:45] 127.0.0.1 says: First timestamped message
+[recv][2026-08-31 10:19:45] from 127.0.0.1: Second message via TLS
+[mcast] relayed: [2026-08-31 10:19:45] 127.0.0.1 says: Second message via TLS
+
+What this shows:
+-----------------------------------------------------------
+Client B never sent a message, yet it received both of Client A's
+messages -- purely via the UDP multicast group (239.255.0.1:5000),
+independent of Client B's own TCP/TLS session. Any number of additional
+clients can join the same way (multicast_listener() in client.c).

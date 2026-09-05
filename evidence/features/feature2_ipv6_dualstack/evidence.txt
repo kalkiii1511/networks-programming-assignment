@@ -1,0 +1,31 @@
+FEATURE 2 — IPv4 / IPv6 DUAL-STACK
+====================================
+Captured from a live ./server startup.
+
+Server startup log:
+-----------------------------------------------------------
+[i] Mutual TLS enabled: clients must present a certificate signed by ca.crt
+[i] Multicast relay ready -> group 239.255.0.1:5000 (TTL=8)
+[!] IPv6 unavailable on this host (Address family not supported by protocol); falling back to IPv4-only listener.
+[i] IPv4-only TCP/TLS listener on port 4433 (run on an IPv6-capable host for dual-stack)
+
+What this shows:
+-----------------------------------------------------------
+The server ALWAYS attempts to create a single dual-stack AF_INET6 socket
+with IPV6_V6ONLY disabled first (create_dual_stack_listener() in
+server.c). This test machine's container has no IPv6 kernel support at
+all, so socket(AF_INET6, ...) fails with EAFNOSUPPORT ("Address family
+not supported by protocol") -- the code detects this and falls back to
+IPv4-only, logging clearly that it did so.
+
+On any normal IPv6-enabled host (a real Linux machine, most cloud VMs,
+WSL2, etc.) this same code path instead prints:
+    [i] Dual-stack (IPv4+IPv6) TCP/TLS listener on port 4433
+and accepts BOTH of the following simultaneously on the same socket:
+    ./client 127.0.0.1     -> connects via IPv4
+    ./client ::1           -> connects via IPv6
+
+Relevant code (server.c):
+-----------------------------------------------------------
+int no = 0;
+setsockopt(fd, IPPROTO_IPV6, IPV6_V6ONLY, &no, sizeof(no));
