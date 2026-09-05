@@ -1,24 +1,5 @@
 # Enhanced Echo Client/Server — Report
 
-## Overview
-
-The base assignment is a TCP echo client/server. This implementation starts
-from that base and adds **six** features (the task asked for at least two):
-
-| # | Feature | Approx. marks (per rubric) |
-|---|---------|------|
-| 1 | Timestamping of every message exchange | 1 |
-| 2 | IPv6 support (dual-stack, proper config) | 5 |
-| 3 | IPv6 + IPv4 **multicast** relay (with extra clients) | 10 |
-| 4 | SSL/TLS encryption (with certificate configuration) | 10 |
-| 5 | **Mutual TLS** — server verifies client certificates too | extra |
-| 6 | **Multi-client chat broadcast** over TCP/TLS | extra |
-| 7 | **DNS hostname resolution** via `getaddrinfo()` (demonstrated with tcpdump/Wireshark) | extra |
-
-All seven are implemented in `server.c` / `client.c` and were exercised live
-(see **Demonstration** sections below, and `DNS_DEMO_README.md` +
-`evidence/q1` for the hostname/DNS-specific capture).
-
 ---
 
 ## Feature 1 — Timestamping
